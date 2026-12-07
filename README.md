@@ -49,3 +49,10 @@ different things.
   - `window`: seconds of quiet before a summary is emitted. Must be > 0.
   - `clock`: callable returning seconds; defaults to `time.monotonic`.
     Pass a fake clock in tests for determinism.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
